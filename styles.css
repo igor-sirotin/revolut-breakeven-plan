@@ -1,136 +1,44 @@
-/* "Quiet" — near-white paper, Jost Light, sage accent, wide margins, almost no chrome. */
-
-:root {
-  --paper:    #fbfaf7;
-  --ink:      #2c2e2b;
-  --ink-soft: #4a534a;
-  --sage:     #5f6b5c;
-  --sage-deep:#3f4a3c;
-  --accent:   #586b53;
-  --rule:     #e7e4dd;
-  --link:     #6d7a68;
-  --link-rule:#cfd6cb;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Jost, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-weight: 300;
-  -webkit-font-smoothing: antialiased;
-}
-
-a {
-  color: var(--link);
-  text-decoration: none;
-  border-bottom: 1px solid var(--link-rule);
-}
-a:hover { color: var(--sage-deep); border-bottom-color: var(--sage-deep); }
-
-::selection { background: #e4e9df; }
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* Layout ------------------------------------------------------------------ */
+/* Igor Sirotin Design System: grayscale, hairlines, Instrument Serif for figures,
+   Geist for text, Geist Mono for labels. Tokens in tokens.css, shared base in base.css. */
 
 .page {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  padding: 0 clamp(24px, 7vw, 110px) clamp(16px, 2.4vh, 32px);
+  max-width: calc(var(--page-max) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
 }
 
 .masthead {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: var(--space-6);
   align-items: flex-end;
   justify-content: space-between;
-  padding: clamp(18px, 3vh, 44px) 0 clamp(10px, 1.6vh, 20px);
+  padding: var(--space-10) 0 var(--space-8);
 }
 
 .masthead__title {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-5);
 }
 
 .masthead h1 {
-  margin: 0;
-  font-weight: 200;
-  font-size: clamp(20px, 3.4vh, 34px);
-  line-height: 1.15;
-  letter-spacing: .01em;
-}
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: .34em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-/* Billing toggle ---------------------------------------------------------- */
-
-.billing {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--link-rule);
-  border-radius: 999px;
-}
-
-.billing__btn {
-  font: inherit;
-  font-weight: 400;
-  font-size: 11px;
-  letter-spacing: .2em;
-  text-transform: lowercase;
-  padding: 6px 14px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--sage);
-  cursor: pointer;
-  transition: background-color .15s, color .15s;
-}
-.billing__btn:hover {
-  color: var(--ink);
-  background: var(--rule);
-}
-.billing__btn:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
-}
-.billing__btn.is-active {
-  color: var(--paper);
-  background: var(--sage-deep);
+  font-family: var(--font-display);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-3xl);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-tight);
 }
 
 /* The ladder -------------------------------------------------------------- */
 
-.ladder {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-
 .rung {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(18px, 4vw, 64px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-8);
   align-items: baseline;
-  flex: 1 1 auto;
-  min-height: min-content;
-  padding: clamp(10px, 1.6vh, 22px) 0;
-  border-top: 1px solid var(--rule);
+  padding: var(--space-7) 0;
+  border-top: 1px solid var(--border);
 }
 
 .rung__balance,
@@ -138,116 +46,83 @@ a:hover { color: var(--sage-deep); border-bottom-color: var(--sage-deep); }
   display: flex;
   flex-direction: column;
 }
-
-.rung__balance { gap: 6px; }
-.rung__plan    { gap: 8px; }
+.rung__balance { gap: var(--space-4); }
+.rung__plan    { gap: var(--space-3); }
 
 .rung__figure {
-  font-weight: 200;
-  font-size: clamp(32px, 5.8vh, 64px);
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
   line-height: 1;
-  letter-spacing: -.01em;
-  color: var(--accent);
+  letter-spacing: var(--tracking-tight);
   font-variant-numeric: tabular-nums;
 }
-.rung__figure--base { color: var(--ink); }
+.rung__figure--base { color: var(--text-secondary); }
 
-.rung__name {
-  font-weight: 400;
-  font-size: clamp(15px, 2.4vh, 20px);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
+.rung__name { font: var(--type-heading); letter-spacing: var(--tracking-tight); }
 
 .rung__meta {
-  font-size: 12px;
-  letter-spacing: .06em;
-  color: var(--ink-soft);
+  font: var(--type-mono);
+  color: var(--text-secondary);
   white-space: pre;
 }
 
 .rung__note {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-soft);
+  font: var(--type-small);
+  color: var(--text-secondary);
   max-width: 44ch;
+}
+
+.noscript {
+  padding: var(--space-7) 0;
+  border-top: 1px solid var(--border);
+  font: var(--type-small);
+  color: var(--text-secondary);
 }
 
 /* Notes and colophon ------------------------------------------------------ */
 
 .notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: clamp(16px, 2.6vw, 40px);
-  padding-top: clamp(14px, 2vh, 26px);
-  border-top: 1px solid var(--rule);
-  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-8);
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border);
 }
 
 .note {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--ink-soft);
+  font: var(--type-small);
+  color: var(--text-secondary);
 }
-
-.note__label {
+.note .label {
   display: block;
-  font-size: 11px;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--sage-deep);
-  margin-bottom: 5px;
+  margin-bottom: var(--space-4);
 }
 
 .colophon {
-  padding-top: clamp(14px, 2vh, 24px);
-  margin-top: clamp(14px, 2vh, 24px);
-  border-top: 1px solid var(--rule);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
+  gap: var(--space-4) var(--space-8);
   justify-content: space-between;
   align-items: baseline;
+  padding: var(--space-7) 0 var(--space-9);
+  border-top: 1px solid var(--border);
 }
-
 .colophon p {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.6;
-  color: var(--sage);
-  max-width: 70ch;
+  font: var(--type-small);
+  color: var(--text-tertiary);
+  max-width: 60ch;
 }
 
 /* Small screens ----------------------------------------------------------- */
 
 @media (max-width: 640px) {
-  .page { min-height: 0; }
-
-  .masthead {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .rung {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 18px 0;
-  }
-
-  .rung__figure { font-size: 40px; }
-  .rung__name   { font-size: 16px; }
-
-  .notes { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-}
-
-/* Very short windows: stop the vh-scaled type from crushing the rows. */
-@media (max-height: 560px) {
-  .rung__figure { font-size: 32px; }
+  .masthead { align-items: flex-start; flex-direction: column; padding-top: var(--space-9); }
+  .masthead h1 { font-size: var(--text-2xl); }
+  .rung { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .rung__figure { font-size: var(--text-3xl); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {
-  .billing { display: none; }
-  body { background: #fff; }
+  .billing, .topbar__home { display: none; }
 }

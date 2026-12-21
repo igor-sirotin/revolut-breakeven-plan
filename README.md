@@ -3,7 +3,9 @@
 A single-page calculator that answers one question: **at what savings balance does
 each Revolut plan's higher interest rate finally cover its subscription fee?**
 
-No build step, no dependencies, no tracking. Three static files and a stylesheet.
+No build step, no dependencies, no tracking, no third-party requests. Static files only.
+
+Live at **https://revolut-breakeven.igorsirotin.dev/**.
 
 ## The idea
 
@@ -72,10 +74,12 @@ monthly and annual price, any balance cap with the rate paid above it, plus a
 `checked` date shown in the footnotes. Edit that
 file and the whole ladder recalculates — no other file needs touching.
 
-## Deploying
+## Publishing
 
-The site is static and sits at the repository root, so GitHub Pages needs no build:
-**Settings → Pages → Source: Deploy from a branch → `main` / `root`**.
+GitHub Pages from `main`, repository root (**Settings → Pages → Deploy from a branch →
+`main` / `root`**), on the custom domain in [`CNAME`](CNAME). Merging to `main` publishes.
+The DNS record (`revolut-breakeven` CNAME to `igor-sirotin.github.io`, DNS only) lives on
+Cloudflare and is listed in the igorsirotin.dev repo's `infra/README.md`.
 
 ## Layout
 
@@ -83,12 +87,19 @@ The site is static and sits at the repository root, so GitHub Pages needs no bui
 index.html   markup and the fixed footnotes
 rates.js     plan data — the file to edit when rates change
 app.js       break-even maths and rendering
-styles.css   styling
+styles.css   styling for this page
+tokens.css   design tokens, copied verbatim from the Igor Sirotin Design System
+base.css     shared base: self-hosted fonts, dark mode, buttons, labels
+fonts/       Instrument Serif, Geist, Geist Mono (latin, woff2; SIL OFL 1.1)
+logo.svg     logo and favicon
 ```
 
-## Credits
+## Design
 
-Visual design produced with [Claude Design](https://claude.ai/design).
+Follows the Igor Sirotin Design System, like [igorsirotin.dev](https://igorsirotin.dev):
+grayscale only, hairlines, Instrument Serif for figures and titles, Geist for text,
+Geist Mono for labels, dark mode from the OS. Re-copy `tokens.css` from the design
+system when it changes rather than editing it here.
 
 ## License
 
