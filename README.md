@@ -5,7 +5,7 @@ each Revolut plan's higher interest rate finally cover its subscription fee?**
 
 No build step, no dependencies, no tracking, no third-party requests. Static files only.
 
-Live at **https://igorsirotin.dev/revolut-breakeven/**.
+Live at **https://revolut-breakeven.igorsirotin.dev/**.
 
 ## The idea
 
@@ -76,10 +76,10 @@ file and the whole ladder recalculates — no other file needs touching.
 
 ## Publishing
 
-[igorsirotin.dev](https://github.com/igor-sirotin/igorsirotin.dev) includes this repo
-as a git submodule and copies the page files into `/revolut-breakeven/` when it builds.
-Merging here does not publish: the site picks up the new commit through a submodule
-bump PR there.
+GitHub Pages from `main`, repository root (**Settings → Pages → Deploy from a branch →
+`main` / `root`**), on the custom domain in [`CNAME`](CNAME). Merging to `main` publishes.
+The DNS record (`revolut-breakeven` CNAME to `igor-sirotin.github.io`, DNS only) lives on
+Cloudflare and is listed in the igorsirotin.dev repo's `infra/README.md`.
 
 ## Layout
 
