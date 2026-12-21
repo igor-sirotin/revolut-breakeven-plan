@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When a Revolut plan begins to pay</title>
 <meta name="description" content="The savings balance at which each Revolut plan's higher interest rate finally covers its subscription fee.">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbfaf7'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23586b53' text-anchor='middle'%3E%C2%A3%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles.css">
 
 <meta property="og:title" content="When a Revolut plan begins to pay">
@@ -18,43 +21,56 @@
 </head>
 <body>
 
-<main class="page">
+<div class="page">
 
-  <header class="masthead">
-    <div class="masthead__title">
-      <div class="eyebrow">Revolut savings</div>
-      <h1>When a plan begins to pay</h1>
-    </div>
-
-    <div class="billing" role="group" aria-label="Billing period">
-      <button type="button" class="billing__btn" data-billing="monthly" aria-pressed="false">monthly</button>
-      <button type="button" class="billing__btn is-active" data-billing="annual" aria-pressed="true">annual</button>
-    </div>
+  <header class="topbar">
+    <a class="topbar__app" href="./">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect class="logo__tile" width="64" height="64" rx="12"/>
+        <path class="logo__ink-soft" d="M13 35 L51 27" stroke-width="3" stroke-linecap="round"/>
+        <path class="logo__ink-line" d="M13 47 L51 18" stroke-width="3" stroke-linecap="round"/>
+        <circle class="logo__ink" cx="34.7" cy="30.4" r="4.5" style="stroke: var(--surface-inverse)" stroke-width="2"/>
+      </svg>
+      Plan break-even
+    </a>
+    <a class="topbar__home" href="https://igorsirotin.dev/projects">igorsirotin.dev</a>
   </header>
 
-  <!-- Rows are rendered by app.js -->
-  <div class="ladder" id="ladder"></div>
+  <main>
+    <header class="masthead">
+      <div class="masthead__title">
+        <div class="label">Revolut savings</div>
+        <h1>When a plan begins to pay</h1>
+      </div>
 
-  <noscript>
-    <div class="ladder">
-      <p class="note" style="padding:24px 0;border-top:1px solid var(--rule)">
+      <div class="seg billing" role="group" aria-label="Billing period">
+        <button type="button" class="seg__btn billing__btn" data-billing="monthly" aria-pressed="false">Monthly</button>
+        <button type="button" class="seg__btn billing__btn is-active" data-billing="annual" aria-pressed="true">Annual</button>
+      </div>
+    </header>
+
+    <!-- Rows are rendered by app.js -->
+    <div class="ladder" id="ladder"></div>
+
+    <noscript>
+      <p class="noscript">
         This page calculates its thresholds in the browser, so it needs JavaScript enabled.
         The short version: on annual billing, Standard wins below about £25,000, Premium from
         there to about £31,000, Metal to about £172,000, and Ultra above that.
       </p>
-    </div>
-  </noscript>
+    </noscript>
 
-  <section class="notes" aria-label="Assumptions and caveats">
-    <p class="note"><span class="note__label">Plus omitted</span>Plus pays the same 3.15% AER as Standard, so on savings it only costs.</p>
-    <p class="note"><span class="note__label">Interest only</span>Insurance, lounges, exchange and partner subscriptions are left out of the arithmetic.</p>
-    <p class="note"><span class="note__label">Tax</span>Interest is paid gross. The £1,000 allowance is spent by roughly £32,000 of savings.</p>
-    <p class="note"><span class="note__label">Assumptions</span><span id="assumptions"></span></p>
-  </section>
+    <section class="notes" aria-label="Assumptions and caveats">
+      <p class="note"><span class="label">Plus omitted</span>Plus pays the same 3.15% AER as Standard, so on savings it only costs.</p>
+      <p class="note"><span class="label">Interest only</span>Insurance, lounges, exchange and partner subscriptions are left out of the arithmetic.</p>
+      <p class="note"><span class="label">Tax</span>Interest is paid gross. The £1,000 allowance is spent by roughly £32,000 of savings.</p>
+      <p class="note"><span class="label">Assumptions</span><span id="assumptions"></span></p>
+    </section>
+  </main>
 
   <footer class="colophon">
     <p>
-      Unofficial and independent — not affiliated with, endorsed by, or connected to Revolut Ltd.
+      Unofficial and independent. Not affiliated with, endorsed by, or connected to Revolut Ltd.
       Not financial advice. Check the current rates and prices before acting on any of this.
     </p>
     <p>
@@ -62,7 +78,7 @@
     </p>
   </footer>
 
-</main>
+</div>
 
 <script src="rates.js"></script>
 <script src="app.js"></script>

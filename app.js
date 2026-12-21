@@ -132,7 +132,7 @@
       var row = el('div', 'rung');
 
       var left = el('div', 'rung__balance');
-      left.appendChild(el('div', 'eyebrow', isFirst ? 'below' : 'from'));
+      left.appendChild(el('div', 'label', isFirst ? 'Below' : 'From'));
       var figure = el(
         'div',
         'rung__figure' + (isFirst ? ' rung__figure--base' : ''),
