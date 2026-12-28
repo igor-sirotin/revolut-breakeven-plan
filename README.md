@@ -7,6 +7,8 @@ No build step, no dependencies, no tracking, no third-party requests. Static fil
 
 Live at **https://revolut-breakeven.igorsirotin.dev/**.
 
+![The balance from which each plan leads, on annual billing](docs/screenshot.png)
+
 ## The idea
 
 A paid plan pays a better rate on Savings, but costs a fixed fee. Over one year,
@@ -24,7 +26,7 @@ balance = (feeB − feeA) / (aerB − aerA)
 
 Ultra pays its top rate only up to £200,000 and a lower one above that, so its
 line bends there. Walking upward from the free plan gives a **ladder** — the
-balance at which each plan in turn takes the lead. Anything below the first rung, and no paid plan
+balance at which each plan in turn takes the lead. Below the first rung, no paid plan
 recovers its fee on interest alone.
 
 With the published UK figures and monthly billing, that ladder is roughly:
@@ -92,6 +94,7 @@ tokens.css   design tokens, copied verbatim from the Igor Sirotin Design System
 base.css     shared base: self-hosted fonts, dark mode, buttons, labels
 fonts/       Instrument Serif, Geist, Geist Mono (latin, woff2; SIL OFL 1.1)
 logo.svg     logo and favicon
+docs/        screenshot for this README
 ```
 
 ## Design
