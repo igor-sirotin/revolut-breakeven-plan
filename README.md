@@ -87,6 +87,7 @@ Cloudflare and is listed in the igorsirotin.dev repo's `infra/README.md`.
 
 ```
 index.html   markup and the fixed footnotes
+privacy/     privacy policy; update it and its date when the page stores or sends something new
 rates.js     plan data — the file to edit when rates change
 app.js       break-even maths and rendering
 styles.css   styling for this page
